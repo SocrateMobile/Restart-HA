@@ -1,0 +1,49 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Restart HA",
+        "description": "Czy chcesz skonfigurować panel Restart HA?"
+      }
+    },
+    "abort": {
+      "single_instance_allowed": "Dozwolona jest tylko jedna instancja Restart HA."
+    }
+  },
+  "services": {
+    "quick_restart": {
+      "name": "Szybki restart",
+      "description": "Zrestartuj Home Assistant natychmiast, z opcjonalną aktualizacją przed restartem.",
+      "fields": {
+        "update_all": {
+          "name": "Aktualizuj wszystko",
+          "description": "Zastosuj wszystkie oczekujące aktualizacje przed restartem."
+        }
+      }
+    },
+    "system_restart": {
+      "name": "Restart systemu",
+      "description": "Zrestartuj całe urządzenie (Home Assistant OS / host), z opcjonalną aktualizacją przed restartem.",
+      "fields": {
+        "update_all": {
+          "name": "Aktualizuj wszystko",
+          "description": "Zastosuj wszystkie oczekujące aktualizacje przed restartem."
+        }
+      }
+    },
+    "update_all": {
+      "name": "Aktualizuj wszystko",
+      "description": "Zainstaluj wszystkie dostępne aktualizacje przed wykonaniem wybranej akcji końcowej.",
+      "fields": {
+        "action": {
+          "name": "Akcja końcowa",
+          "description": "Akcja do wykonania po zakończeniu aktualizacji."
+        }
+      }
+    },
+    "cancel_schedule": {
+      "name": "Anuluj harmonogram",
+      "description": "Anuluj aktywny zaplanowany restart lub aktualizację."
+    }
+  }
+}

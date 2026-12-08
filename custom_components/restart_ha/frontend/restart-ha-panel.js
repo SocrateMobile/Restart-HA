@@ -12,7 +12,7 @@
 
 
 /* =========================================================================
- * 🌐 INTERNATIONALIZATION (FR, EN, DE, IT, ES, UK)
+ * 🌐 INTERNATIONALIZATION (FR, EN, DE, IT, ES, UK, PL)
  * ========================================================================= */
 const TRANSLATIONS = {
   fr: {
@@ -380,6 +380,67 @@ const TRANSLATIONS = {
     synthesis_empty: "Немає доступних приміток для цих компонентів.",
     loading_notes: "Аналіз приміток до випуску...",
     view_notes: "Примітки"
+  },
+  pl: {
+    panel_title: "Restart HA",
+    panel_subtitle: "Opcje restartu i zarządzanie aktualizacjami",
+    update_all_title: "Aktualizuj wszystko",
+    update_all_desc: "Zastosuj wybrane aktualizacje przed wybraną akcją",
+    selected_count: "Wybrano: {count}",
+    available_updates: "Dostępne aktualizacje",
+    toggle_all: "Zaznacz/odznacz wszystko",
+    quick_restart: "Szybki restart",
+    quick_restart_desc: "Zrestartuj Home Assistant natychmiast (bez weryfikacji)",
+    system_restart: "Restart systemu",
+    system_restart_desc: "Zrestartuj całe urządzenie (Home Assistant + OS)",
+    safe_boot: "Tryb bezpieczny",
+    safe_boot_desc: "Zrestartuj bez niestandardowych komponentów (custom components)",
+    cancel: "Anuluj",
+    cancel_desc: "Zamknij okno i wróć do kokpitu",
+    cancel_desc_updates: "Zastosuj aktualizacje bez restartu",
+    scheduled_title: "Planowany restart",
+    scheduled_desc: "Opóźnione lub cykliczne wykonanie",
+    with_updates: "Z aktualizacjami",
+    reboot_only: "Tylko restart",
+    day_label: "Dzień:",
+    time_label: "Godzina:",
+    no_day: "Najbliższa okazja",
+    recurring: "Cykliczne",
+    schedule_btn: "Zaplanuj",
+    cancel_sched_btn: "Anuluj",
+    choose_day: "Wybierz dzień",
+    choose_time_hour: "Wybierz godzinę (1/2)",
+    choose_time_min: "Wybierz minuty (2/2)",
+    select_hour: "Wybierz godzinę:",
+    select_min: "Wybierz minuty:",
+    days: ["Poniedziałek", "Wtorek", "Środa", "Czwartek", "Piątek", "Sobota", "Niedziela"],
+    active_sched_prefix: "Zaplanowano na",
+    active_sched_recurring: "Cyklicznie",
+    active_sched_once: "Jednorazowo",
+    active_sched_updates: "Zawiera aktualizacje",
+    active_sched_no_updates: "Tylko restart",
+    processing: "Przetwarzanie...",
+    global_progress: "Postęp całkowity",
+    item_progress: "Bieżący element",
+    easter_egg_hint: "Kliknij 3 razy na SOCRATE RULES, aby wyjść",
+    easter_egg_sub: "<strong>Wysoce filozoficzne</strong> doświadczenie wizualne.",
+    easter_egg_instructions: "Ruszaj myszką i klikaj w dowolnym miejscu",
+    sched_success: "Harmonogram został pomyślnie zarejestrowany!",
+    sched_cancelled: "Harmonogram został anulowany.",
+    synthesis_btn: "Podsumowanie aktualizacji",
+    synthesis_back: "← Lista",
+    breaking_pill: "krytyczna(-e) zmiana(-y)",
+    breaking_badge: "⚠️ Krytyczna",
+    breaking_title: "Krytyczne zmiany (Breaking Changes)",
+    breaking_warning: "Uwaga: {count} komponent(-ów) z krytycznymi zmianami",
+    highlights_title: "Najważniejsze funkcje i nowości",
+    official_notes: "Oficjalne notatki",
+    no_breaking_found: "Nie wykryto żadnych krytycznych zmian",
+    synthesis_title: "Podsumowanie aktualizacji i krytyczne zmiany",
+    synthesis_subtitle: "Automatyczna analiza dziennika zmian dla oczekujących aktualizacji",
+    synthesis_empty: "Brak dostępnych notatek wydania dla tych komponentów.",
+    loading_notes: "Analizowanie notatek wydania...",
+    view_notes: "Notatki"
   }
 };
 
