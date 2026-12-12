@@ -6,7 +6,8 @@ import os
 
 DOMAIN = "restart_ha"
 NAME = "Restart HA"
-VERSION = "3.0.3"
+VERSION = "3.0.4"
+CONF_SHOW_SIDEBAR_PANEL = "show_sidebar_panel"
 
 PANEL_URL_PATH = "restart_ha"
 PANEL_TITLE = "Restart HA"

@@ -10,6 +10,17 @@
       "single_instance_allowed": "Une seule instance de Restart HA est autorisée."
     }
   },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options Restart HA",
+        "description": "Configurer l'affichage du panneau Restart HA dans la barre latérale.",
+        "data": {
+          "show_sidebar_panel": "Afficher le panneau dans la barre latérale"
+        }
+      }
+    }
+  },
   "services": {
     "quick_restart": {
       "name": "Redémarrage Rapide",

@@ -38,6 +38,7 @@ from .const import (
     ACTION_SYSTEM_RESTART,
     ACTION_SAFE_BOOT,
     ACTION_SCHEDULE_RESTART,
+    CONF_SHOW_SIDEBAR_PANEL,
     DOMAIN,
     FRONTEND_FILE_NAME,
     FRONTEND_URL_PATH,
@@ -57,7 +58,7 @@ from .const import (
 
 _LOGGER = logging.getLogger(__name__)
 
-PLATFORMS: list[str] = []
+PLATFORMS: list[str] = ["switch"]
 
 
 CONFIG_SCHEMA = cv.config_entry_only_config_schema(DOMAIN)
@@ -636,6 +637,31 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
                 pass
 
     # 2. Register left sidebar custom panel
+    if entry.options.get(CONF_SHOW_SIDEBAR_PANEL, entry.data.get(CONF_SHOW_SIDEBAR_PANEL, True)):
+        _async_register_panel(hass)
+    else:
+        _async_remove_panel(hass)
+
+    # 3. Register WebSocket Commands (idempotent)
+    if not domain_data.get("_ws_registered"):
+        domain_data["_ws_registered"] = True
+        _register_websocket_commands(hass, orchestrator)
+
+    # 4. Register Services (idempotent)
+    if not domain_data.get("_services_registered"):
+        domain_data["_services_registered"] = True
+        _register_services(hass, orchestrator)
+
+    # 5. Forward setup to platforms (update platform)
+    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    entry.async_on_unload(entry.add_update_listener(async_reload_entry))
+    _LOGGER.info("Restart HA integration successfully set up (v%s)", VERSION)
+    return True
+
+
+def _async_register_panel(hass: HomeAssistant) -> None:
+    """Register the Restart HA sidebar panel."""
     try:
         frontend.async_register_built_in_panel(
             hass,
@@ -673,22 +699,13 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     except Exception as err:
         _LOGGER.debug("Could not register sidebar panel: %s", err)
 
-    # 3. Register WebSocket Commands (idempotent)
-    if not domain_data.get("_ws_registered"):
-        domain_data["_ws_registered"] = True
-        _register_websocket_commands(hass, orchestrator)
 
-    # 4. Register Services (idempotent)
-    if not domain_data.get("_services_registered"):
-        domain_data["_services_registered"] = True
-        _register_services(hass, orchestrator)
-
-    # 5. Forward setup to platforms (update platform)
-    await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
-
-    entry.async_on_unload(entry.add_update_listener(async_reload_entry))
-    _LOGGER.info("Restart HA integration successfully set up (v%s)", VERSION)
-    return True
+def _async_remove_panel(hass: HomeAssistant) -> None:
+    """Remove the Restart HA sidebar panel."""
+    try:
+        frontend.async_remove_panel(hass, PANEL_URL_PATH)
+    except Exception:
+        pass
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
@@ -699,15 +716,10 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
         domain_data.pop(entry.entry_id, None)
         orchestrator = domain_data.get("orchestrator")
         active_entries = [k for k in domain_data if not k.startswith("_") and k != "orchestrator"]
-        if orchestrator and not active_entries:
-            orchestrator.abort_process()
-            sched_task = getattr(orchestrator, "_schedule_task", None)
-            if sched_task and not sched_task.done():
-                sched_task.cancel()
-            try:
-                frontend.async_remove_panel(hass, PANEL_URL_PATH)
-            except Exception:
-                pass
+        if not active_entries:
+            if orchestrator:
+                orchestrator.abort_process()
+            _async_remove_panel(hass)
     return unload_ok
 
 
